@@ -1,0 +1,13 @@
+<h2>Détails utilisateur</h2>
+
+<div *ngIf="user$ | async as user; else loading">
+  <p><strong>Nom:</strong> {{ user.nom }}</p>
+  <p><strong>Email:</strong> {{ user.email }}</p>
+  <p><strong>Rôle:</strong> {{ user.role }}</p>
+
+  <button (click)="back()">Retour</button>
+</div>
+
+<ng-template #loading>
+  Chargement...
+</ng-template>

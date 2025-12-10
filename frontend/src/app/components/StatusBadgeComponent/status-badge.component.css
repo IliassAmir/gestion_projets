@@ -1,0 +1,31 @@
+.badge {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* DONE (vert) */
+.badge-success {
+  background-color: #4CAF50;
+  color: white;
+}
+
+/* IN_PROGRESS (orange) */
+.badge-warning {
+  background-color: #FF9800;
+  color: white;
+}
+
+/* TO_DO (bleu) */
+.badge-info {
+  background-color: #2196F3;
+  color: white;
+}
+
+/* Default (gris) */
+.badge-default {
+  background-color: #9E9E9E;
+  color: white;
+}

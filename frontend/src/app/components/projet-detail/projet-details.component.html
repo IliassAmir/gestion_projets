@@ -1,0 +1,21 @@
+<h2>Détails du Projet</h2>
+
+<!-- Vérifie que le projet est chargé -->
+<div *ngIf="projet; else loading">
+  <p><strong>Titre :</strong> {{ projet.titre }}</p>
+  <p><strong>Description :</strong> {{ projet.description }}</p>
+  <p><strong>Date de début :</strong> {{ projet.startDate | date:'dd/MM/yyyy' }}</p>
+  <p><strong>Date de fin :</strong> {{ projet.endDate | date:'dd/MM/yyyy' }}</p>
+
+  <h3>Tâches associées</h3>
+  <ul>
+    <li *ngFor="let task of tasks$ | async">
+      {{ task.titre }} - 
+      <app-status-badge [task]="task"></app-status-badge>
+    </li>
+  </ul>
+</div>
+
+<ng-template #loading>
+  <p>Chargement du projet...</p>
+</ng-template>

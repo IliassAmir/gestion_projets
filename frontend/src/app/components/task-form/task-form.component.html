@@ -1,0 +1,47 @@
+<h2>{{ isEditMode ? 'Modifier tâche' : 'Créer tâche' }}</h2>
+
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+  <label>
+    Titre:
+    <input formControlName="titre" />
+  </label>
+  <div *ngIf="taskForm.get('titre')?.invalid && taskForm.get('titre')?.touched">
+    Titre requis
+  </div>
+
+  <label>
+    Description:
+    <textarea formControlName="description"></textarea>
+  </label>
+
+  <label>
+    Projet:
+    <select formControlName="projectId">
+      <option *ngFor="let project of projects$ | async" [value]="project.id">
+        {{ project.titre }}
+      </option>
+    </select>
+  </label>
+
+  <label>
+    Assigné à:
+    <select formControlName="assignedUserId">
+      <option [value]="null">(non assigné)</option>
+      <option *ngFor="let user of users$ | async" [value]="user.id">
+        {{ user.nom }}
+      </option>
+    </select>
+  </label>
+
+  <label>
+    Status:
+    <select formControlName="status">
+      <option value="TO_DO">TO_DO</option>
+      <option value="IN_PROGRESS">IN_PROGRESS</option>
+      <option value="DONE">DONE</option>
+    </select>
+  </label>
+
+  <button type="submit">{{ isEditMode ? 'Enregistrer' : 'Créer' }}</button>
+  <button type="button" (click)="cancel()">Annuler</button>
+</form>

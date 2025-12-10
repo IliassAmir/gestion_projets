@@ -1,0 +1,21 @@
+.project-card {
+  max-width: 900px;
+  margin: 2rem auto; /* centre le mat-card sur la page */
+  padding: 1rem;
+}
+
+.table-container {
+  display: flex;
+  justify-content: center; /* centre horizontalement la table */
+  margin-top: 1rem;
+}
+
+table {
+  width: 100%; /* occupe tout l'espace disponible dans le conteneur */
+}
+
+.fab-container {
+  display: flex;
+  justify-content: center; /* centre le bouton + */
+  margin-top: 1.5rem;
+}

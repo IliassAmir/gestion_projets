@@ -1,0 +1,15 @@
+<h2>{{ isEdit ? 'Modifier un projet' : 'Créer un projet' }}</h2>
+
+<form (ngSubmit)="save()">
+
+  <label>Titre :</label>
+  <input type="text" [(ngModel)]="projet.titre" name="titre" required>
+
+  <label>Description :</label>
+  <textarea [(ngModel)]="projet.description" name="description"></textarea>
+
+  <button type="submit">
+    {{ isEdit ? 'Modifier' : 'Créer' }}
+  </button>
+
+</form>

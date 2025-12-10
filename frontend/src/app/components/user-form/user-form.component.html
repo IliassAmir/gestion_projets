@@ -1,0 +1,35 @@
+<h2>{{ isEditMode ? 'Modifier utilisateur' : 'Créer utilisateur' }}</h2>
+
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+  <label>
+    Nom:
+    <input formControlName="nom" />
+  </label>
+  <div *ngIf="userForm.get('nom')?.invalid && userForm.get('nom')?.touched">
+    Nom requis
+  </div>
+
+  <label>
+    Email:
+    <input formControlName="email" type="email"/>
+  </label>
+  <div *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+    Email invalide
+  </div>
+
+  <label>
+    Mot de passe:
+    <input formControlName="password" type="password"/>
+  </label>
+
+  <label>
+    Rôle:
+    <select formControlName="role">
+      <option value="ADMIN">ADMIN</option>
+      <option value="USER">USER</option>
+    </select>
+  </label>
+
+  <button type="submit">{{ isEditMode ? 'Enregistrer' : 'Créer' }}</button>
+  <button type="button" (click)="cancel()">Annuler</button>
+</form>

@@ -1,0 +1,15 @@
+<h2>Détails de la tâche</h2>
+
+<div *ngIf="task$ | async as task; else loading">
+  <p><strong>Titre:</strong> {{ task.titre }}</p>
+  <p><strong>Description:</strong> {{ task.description }}</p>
+  <p><strong>Projet (ID):</strong> {{ task.projectId }}</p>
+  <p><strong>Assigné à (ID):</strong> {{ task.assignedUserId || '(non assigné)' }}</p>
+  <p><strong>Status:</strong> {{ task.status }}</p>
+
+  <button (click)="back()">Retour</button>
+</div>
+
+<ng-template #loading>
+  <div>Chargement...</div>
+</ng-template>
